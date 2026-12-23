@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131b">
+<title>Мой Банк</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#f4f4f6;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.app{max-width:480px;margin:auto;padding:25px 20px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{font-size:23px;font-weight:750;letter-spacing:-1px}
+.logo span{color:#d8b66a}
+.small{color:#858b99;font-size:12px}
+.avatar{background:#242a36;border-radius:50%;padding:12px}
+h2{font-size:17px;margin:26px 0 14px}
+.balance{background:linear-gradient(135deg,#252c3b,#171c28);border:1px solid #343b49;border-radius:23px;padding:24px}
+.balance-label{color:#a7adba;font-size:13px}
+.amount{font-size:35px;font-weight:750;margin:12px 0}
+.currency{font-size:19px;color:#d8b66a}
+.balance-bottom{display:flex;justify-content:space-between;margin-top:22px;color:#a7adba;font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.action{text-align:center;background:#1c2230;padding:16px 5px;border-radius:15px;font-size:11px;color:#d9dce3}
+.action b{display:block;font-size:22px;margin-bottom:9px;color:#d8b66a}
+.bank{background:#1b2230;border:1px solid #303746;border-radius:17px;padding:17px;margin-bottom:12px}
+.bank-top{display:flex;justify-content:space-between;align-items:center}
+.bank-name{font-weight:650}
+.bank-icon{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#283344;font-weight:bold}
+.bank-balance{font-size:22px;font-weight:700;margin-top:16px}
+.bank-status{font-size:11px;color:#929aaa;margin-top:7px}
+.transaction{display:flex;align-items:center;padding:15px 0;border-bottom:1px solid #252b37}
+.transaction-icon{width:40px;height:40px;background:#252c39;border-radius:13px;display:grid;place-items:center;margin-right:12px}
+.transaction-info{flex:1}
+.transaction-name{font-size:13px;font-weight:600}
+.transaction-date{font-size:11px;color:#8b92a1;margin-top:5px}
+.transaction-sum{font-weight:650;font-size:13px}
+.positive{color:#70c99a}
+.negative{color:#f18a86}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171c27;border-top:1px solid #303746;display:flex;justify-content:space-around;padding:14px 5px calc(14px + env(safe-area-inset-bottom));max-width:480px;margin:auto}
+nav button{background:none;border:0;color:#929aaa;font-size:11px}
+nav button.active{color:#d8b66a}
+nav span{display:block;font-size:20px;margin-bottom:5px}
+button{cursor:pointer}
+.note{font-size:11px;color:#858b99;line-height:1.5;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div>
+<div class="logo">МОЙ <span>БАНК.</span></div>
+<div class="small">Единый финансовый центр</div>
+</div>
+<div class="avatar">⚙️</div>
+</header>
+
+<div class="small">ОБЩИЙ БАЛАНС</div>
+<div class="balance">
+<div class="balance-label">Все подключённые счета</div>
+<div class="amount" id="total">0 ₽</div>
+<div class="balance-bottom">
+<span>Мои финансы</span>
+<span>● Демо-режим</span>
+</div>
+</div>
+
+<h2>Быстрые действия</h2>
+<div class="actions">
+<div class="action" onclick="alert('Переводы будут доступны после подключения банков')"><b>↗</b>Перевод</div>
+<div class="action" onclick="alert('Платежи будут доступны после интеграции')"><b>▤</b>Платежи</div>
+<div class="action" onclick="alert('Добавление банка')"><b>＋</b>Добавить банк</div>
+<div class="action" onclick="alert('История операций')"><b>↻</b>История</div>
+</div>
+
+<h2>Мои банки</h2>
+<div id="banks"></div>
+
+<h2>Последние операции</h2>
+<div id="transactions"></div>
+
+<p class="note">Демонстрационная версия. Балансы и операции не поступают из банков. Для реальных переводов и платежей потребуется официальная банковская интеграция.</p>
+</div>
+
+<nav>
+<button class="active"><span>⌂</span>Главная</button>
+<button onclick="alert('Раздел счетов')"><span>▣</span>Счета</button>
+<button onclick="alert('Раздел платежей')"><span>↗</span>Платежи</button>
+<button onclick="alert('Профиль')"><span>☻</span>Профиль</button>
+</nav>
+
+<script>
+const banks=[
+{name:"Сбербанк",icon:"С",balance:0},
+{name:"ВТБ",icon:"В",balance:0}
+];
+const transactions=[];
+const money=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
+document.getElementById("total").textContent=money(
+banks.reduce((s,b)=>s+b.balance,0)
+);
+document.getElementById("banks").innerHTML=banks.map(b=>`
+<div class="bank">
+<div class="bank-top">
+<div class="bank-name">${b.name}</div>
+<div class="bank-icon">${b.icon}</div>
+</div>
+<div class="bank-balance">${money(b.balance)}</div>
+<div class="bank-status">Демо-счёт · Нет подключения к банку</div>
+</div>`).join("");
+document.getElementById("transactions").innerHTML=
+'<div class="small">Операций пока нет</div>';
+</script>
+</body>
+</html>
